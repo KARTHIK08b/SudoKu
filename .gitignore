@@ -1,0 +1,25 @@
+.DS_Store
+.dart_tool/
+.flutter-plugins*
+.packages
+.pub/
+build/
+.idea/
+*.iml
+
+# Personal Android release key
+.signing/
+*.p12
+*.p8
+*.mobileprovision
+*.jks
+*.keystore
+.env
+.env.*
+
+# Local release packages and design explorations
+/releases/
+/generated_images/
+*.apk
+*.ipa
+*.aab

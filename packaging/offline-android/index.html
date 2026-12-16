@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <base href="/">
+  <title>Sudoku</title>
+  <style>
+    body {margin:0;background:white;color:#29445b;font:700 38px sans-serif}
+    #splash {height:100vh;display:grid;place-content:center;text-align:center}
+    #error {display:none;font:16px/1.5 sans-serif;max-width:17em;margin:20px auto}
+  </style>
+</head>
+<body>
+  <div id="splash">Sudoku<div id="error">Sudoku could not start. Please update Android System WebView and reopen the app.</div></div>
+  <script>
+    const mode = localStorage.getItem('flutter.themeMode');
+    if (mode === '"dark"' || (mode !== '"light"' && window.SudokuHost?.isDark())) {
+      document.body.style.cssText='background:#101722;color:#e7f1ff';
+      window.SudokuHost?.setBars(true);
+    } else {
+      window.SudokuHost?.setBars(false);
+    }
+    window.addEventListener('flutter-first-frame',()=>document.getElementById('splash')?.remove());
+    setTimeout(()=>{const error=document.getElementById('error');if(error) error.style.display='block'},15000);
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
